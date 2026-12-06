@@ -1,6 +1,7 @@
 // biome-ignore-all lint/performance/useDomNodeTextContent: Verify the learner's actual status and saved files.
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
+import { EventEmitter, once } from "node:events";
 import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import http from "node:http";
 import path from "node:path";
@@ -57,6 +58,7 @@ let files = current,
   holdFile = "";
 let requests = [];
 const held = [];
+const heldRequests = new EventEmitter();
 const types = {
   ".html": "text/html;charset=utf-8",
   ".js": "text/javascript",
@@ -78,9 +80,10 @@ const server = http.createServer((request, response) => {
   // A navigation fetched by the worker can reach HTTP as same-origin.
   // Select the actual room file, then verify the fault was reached below.
   const isNavigation = name === "index.html" || name === "shuang.html";
+  const fixture = files === next ? "next" : "current";
   requests.push({
     name,
-    fixture: files === next ? "next" : "current",
+    fixture,
     mode: request.headers["sec-fetch-mode"],
     injected: isNavigation ? navMode : null,
   });
@@ -112,8 +115,10 @@ const server = http.createServer((request, response) => {
         })
         .end(body);
   };
-  if (name === holdFile) held.push({ name, fixture: files === next ? "next" : "current", finish });
-  else finish();
+  if (name === holdFile) {
+    held.push({ name, fixture, finish });
+    heldRequests.emit(`${fixture}:${name}`);
+  } else finish();
 });
 await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
 const base = `http://127.0.0.1:${server.address().port}/shiguzhai/`;
@@ -126,6 +131,15 @@ const report = {
   nextEdition,
   configurations: [],
 };
+async function waitForHeld(fixture) {
+  if (held.some((item) => item.name === holdFile && item.fixture === fixture)) return;
+  const key = `${fixture}:${holdFile}`;
+  try {
+    await once(heldRequests, key, { signal: AbortSignal.timeout(15_000) });
+  } catch (error) {
+    throw new Error(`No held request for ${key}`, { cause: error });
+  }
+}
 function release(fixture) {
   for (let i = held.length - 1; i >= 0; i--)
     if (!fixture || held[i].fixture === fixture) held.splice(i, 1)[0].finish();
@@ -254,7 +268,7 @@ try {
         requests = [];
         await page.locator("#offline-repair").click();
         await other.locator("#offline-repair").click();
-        await page.waitForTimeout(150);
+        await waitForHeld("current");
         assert(held.length === 1, "The two repairs must share one retained-file request");
         holdFile = "";
         release();
@@ -359,8 +373,7 @@ try {
       await incomplete(page);
       holdFile = "sources/li-2024-shiguzhai.pdf";
       await page.locator("#offline-repair").click();
-      await page.waitForTimeout(100);
-      assert(held.some((item) => item.fixture === "current"));
+      await waitForHeld("current");
       files = next;
       await page.evaluate(() =>
         navigator.serviceWorker.getRegistration().then((registration) => registration.update()),
@@ -370,8 +383,7 @@ try {
           .getRegistration()
           .then((registration) => Boolean(registration.installing || registration.waiting)),
       );
-      await page.waitForTimeout(200);
-      assert(held.some((item) => item.fixture === "next"));
+      await waitForHeld("next");
       release("next");
       await page.waitForFunction(
         () => navigator.serviceWorker.controller !== window.auditOldWorker,
