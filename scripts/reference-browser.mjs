@@ -48,7 +48,7 @@ const server = http.createServer(async (request, response) => {
 });
 await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
 const publicBase = process.argv[3];
-if (publicBase) assert.equal(publicBase, "https://antonsoo.github.io/shiguzhai/");
+if (publicBase) assert.equal(publicBase, "https://anthonymerx.github.io/shiguzhai/");
 const base = publicBase || `http://127.0.0.1:${server.address().port}/shiguzhai/`;
 const hash = (bytes) => createHash("sha256").update(bytes).digest("hex");
 const report = {

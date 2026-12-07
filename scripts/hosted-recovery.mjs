@@ -7,7 +7,7 @@ import net from "node:net";
 import path from "node:path";
 import { chromium, firefox } from "playwright";
 
-const base = "https://antonsoo.github.io/shiguzhai/";
+const base = "https://anthonymerx.github.io/shiguzhai/";
 const output = path.resolve(process.argv[2] ?? "/tmp/shiguzhai-public-recovery");
 await mkdir(output, { recursive: true });
 const sha256 = (bytes) => createHash("sha256").update(bytes).digest("hex");
@@ -31,12 +31,12 @@ function disconnect() {
 }
 proxy.on("connect", (request, client, head) => {
   track(client);
-  if (blocked || request.url !== "antonsoo.github.io:443") {
+  if (blocked || request.url !== "anthonymerx.github.io:443") {
     client.end("HTTP/1.1 503 Unavailable\r\nConnection: close\r\n\r\n");
     return;
   }
   const upstream = track(
-    net.connect(443, "antonsoo.github.io", () => {
+    net.connect(443, "anthonymerx.github.io", () => {
       if (blocked) {
         client.destroy();
         upstream.destroy();

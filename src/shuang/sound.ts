@@ -32,7 +32,7 @@ export function wavBytes(s: State): Uint8Array<ArrayBuffer> {
   if (!pair) throw new RangeError("This paper reports no pitch for the selected bell.");
   const metadata = [
     info("INAM", `Shuang ${bell.label}, ${s.angle} degree model strike, ${s.tuning}`),
-    info("ISFT", "Shuang - https://antonsoo.github.io/shiguzhai/shuang.html"),
+    info("ISFT", "Shuang - https://anthonymerx.github.io/shiguzhai/shuang.html"),
     info(
       "ICMT",
       `New synthesized teaching signal, not an ancient bell recording. Two damped sine waves; a=${pair.a} Hz, b=${pair.b} Hz; cos(2 theta), sin(2 theta) coupling. ${s.tuning === "measured" ? "Published frequencies at 30 C" : "Modern semitone projection anchored to 364.07 Hz, not ancient tuning evidence"}. Source: Takahashi (1989), Table 2, DOI 10.1250/ast.10.299. Higher modes, original timbre and actual damping are absent.`,

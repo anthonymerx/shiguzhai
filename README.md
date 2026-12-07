@@ -3,7 +3,7 @@
 **Ten ancient bronze bells. Hear the measurements; question the modern labels.**
 
 [![License: PolyForm Noncommercial](https://img.shields.io/badge/code-PolyForm%20Noncommercial-17383f)](LICENSE)
-[![Live exhibit](https://img.shields.io/badge/live-exhibit-006a70)](https://antonsoo.github.io/shiguzhai/)
+[![Live exhibit](https://img.shields.io/badge/live-exhibit-006a70)](https://anthonymerx.github.io/shiguzhai/)
 
 A different strike position can bring out a different pitch in an ancient
 Chinese bronze bell. But a surviving instrument does not supply a tidy pair of
@@ -13,12 +13,12 @@ the assumptions behind a count of musical notes.
 
 ![The exhibit, with the photographed CsM IX bell and listening controls](docs/assets/opening-1440.png)
 
-[Open the exhibit](https://antonsoo.github.io/shiguzhai/) ·
-[Try the 269 Hz observation](https://antonsoo.github.io/shiguzhai/?bell=I&a=280&b=269&group=burial&values=all&reference=440#listen) ·
+[Open the exhibit](https://anthonymerx.github.io/shiguzhai/) ·
+[Try the 269 Hz observation](https://anthonymerx.github.io/shiguzhai/?bell=I&a=280&b=269&group=burial&values=all&reference=440#listen) ·
 [Saveable illustrated reading](examples/bell-I-reading.html) ·
 [Printed reading](examples/bell-I-reading.pdf)
 
-The [Shuang craft bench](https://antonsoo.github.io/shiguzhai/shuang.html) adds a
+The [Shuang craft bench](https://anthonymerx.github.io/shiguzhai/shuang.html) adds a
 second source set and a different question: how do two bending patterns share
 one rim, and how do surviving dimensions compare with a Chinese maker's rule?
 
@@ -77,7 +77,7 @@ retains the source photographs, complete table page and font for offline use.
 [Comparison SVG](examples/reference-comparison.svg) ·
 [Comparison JSON](examples/reference-comparison.json).
 
-[Open the exact boundary comparison](https://antonsoo.github.io/shiguzhai/?bell=I&a=280&b=269&group=burial&values=all&reference=439.524&against=439.523#reference).
+[Open the exact boundary comparison](https://anthonymerx.github.io/shiguzhai/?bell=I&a=280&b=269&group=burial&values=all&reference=439.524&against=439.523#reference).
 Decompress the retained HTML example before opening it; the app saves an ordinary
 HTML file. [Public delivery review](docs/reference-publication.md) records the
 canonical bytes, actual browser operations and recovery with network connections
@@ -105,7 +105,7 @@ from this modern sensitivity calculation.
 
 ## Shuang: read the maker's arithmetic
 
-The new [Piao-shi workshop](https://antonsoo.github.io/shiguzhai/shuang.html)
+The new [Piao-shi workshop](https://anthonymerx.github.io/shiguzhai/shuang.html)
 uses Takahashi's 1989 measurements of a different bell set. Change an ideal
 strike's coupling to two bending patterns while both resonant frequencies stay
 fixed. The separate patterns show their nodal points; their contour and motion
@@ -235,7 +235,7 @@ boundaries and link the dictionaries and museum material.
 
 ## Contributing and licenses
 
-New versions are released under the [PolyForm Noncommercial License 1.0.0](LICENSE). It is free for any noncommercial purpose, including personal study, teaching and research, and for use by charities, schools, universities, research organizations and government institutions. Commercial use needs written permission from Anthony Mercer (anthony@praviel.com). Versions up to commit [`82f9090`](https://github.com/antonsoo/shiguzhai/tree/82f9090) (2026-11-01) were released under the MIT License, and copies of those versions keep it.
+New versions are released under the [PolyForm Noncommercial License 1.0.0](LICENSE). It is free for any noncommercial purpose, including personal study, teaching and research, and for use by charities, schools, universities, research organizations and government institutions. Commercial use needs written permission from Anthony Mercer (anthony@praviel.com). Versions up to commit [`82f9090`](https://github.com/anthonymerx/shiguzhai/tree/82f9090) (2026-11-01) were released under the MIT License, and copies of those versions keep it.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). Corrections should identify the object,
 source passage and observable consequence.

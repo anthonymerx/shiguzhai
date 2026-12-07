@@ -7,7 +7,7 @@ import { chromium, firefox } from "playwright";
 
 const directory = path.resolve(process.argv[2] ?? "dist");
 const output = process.argv[3] ?? "docs/hosted-verification.json";
-const base = "https://antonsoo.github.io/shiguzhai/";
+const base = "https://anthonymerx.github.io/shiguzhai/";
 const hash = (bytes) => createHash("sha256").update(bytes).digest("hex");
 async function files(dir) {
   const entries = await readdir(dir, { withFileTypes: true });
