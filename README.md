@@ -16,6 +16,7 @@ the assumptions behind a count of musical notes.
 [Open the exhibit](https://anthonymerx.github.io/shiguzhai/) ·
 [Try the 269 Hz observation](https://anthonymerx.github.io/shiguzhai/?bell=I&a=280&b=269&group=burial&values=all&reference=440#listen) ·
 [Saveable illustrated reading](examples/bell-I-reading.html) ·
+[Reopen these settings](https://anthonymerx.github.io/shiguzhai/?bell=I&a=280&b=269&group=burial&values=all&reference=440&against=440#workshop) ·
 [Printed reading](examples/bell-I-reading.pdf)
 
 The [Shuang craft bench](https://anthonymerx.github.io/shiguzhai/shuang.html) adds a

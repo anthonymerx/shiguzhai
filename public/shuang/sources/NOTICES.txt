@@ -1,7 +1,7 @@
 SHUANG: SOURCE, IMAGE AND FONT NOTICES
 
 New code and original schematic diagrams: PolyForm Noncommercial.
-Copyright (c) 2026 Anthony Mercer. See CODE-LICENSE.txt.
+Copyright (c) 2026-2027 Anthony Mercer. See CODE-LICENSE.txt.
 
 New explanatory teaching text, English readings and the adapted reader:
 CC BY-SA 4.0, Anthony Mercer, 2026. See CC-BY-SA-4.0.txt.

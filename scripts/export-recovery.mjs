@@ -119,7 +119,7 @@ try {
           if (craft) {
             assert(html.includes("rule=successive"));
             assert.equal(await page.locator("#rule").inputValue(), "fixed");
-            assert(html.includes("Copyright (c) 2026 Anthony Mercer"));
+            assert(html.includes("Copyright (c) 2026-2027 Anthony Mercer"));
             // Release a different retained file last, restore the same starting
             // selection and require the complete native artifact to stay exact.
             await page.locator("#rule").selectOption("successive");

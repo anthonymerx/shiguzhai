@@ -92,7 +92,7 @@ pdf = folder / "chromium-1440/reading.pdf"
 text = subprocess.check_output(["pdftotext", "-layout", str(pdf), "-"], text=True)
 for expected in ["The same measurements, two modern grids", "Held A4 439.523 Hz: 9 keys.",
                  "Current A4 439.524 Hz: 10 keys.", "Changed table entries: 1.",
-                 "The published table", "Copyright (c) 2026 Anthony Mercer"]:
+                 "The published table", "Copyright (c) 2026-2027 Anthony Mercer"]:
     assert expected in text, expected
 bbox = ET.fromstring(subprocess.check_output(["pdftotext", "-bbox-layout", str(pdf), "-"]))
 pages = [node for node in bbox.iter() if node.tag.endswith("page")]
